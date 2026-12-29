@@ -1,69 +1,131 @@
-import Image from "next/image";
+import Link from "next/link";
+import Intro from "@/components/Intro";
+
+const ANIMATION = [
+  { image: "img-4", title: "Spider-Man : In The Series", subtitle: "Film d’animation · Disponible", tag: "À voir" },
+  { image: "img-5", title: "Opportix et l’héritage de Flash", subtitle: "Film d’animation · Univers Fortnite", tag: "Animation" },
+  { image: "img-3", title: "Deadpool & Spider-Man", subtitle: "Projet en développement", tag: "À venir" },
+  { image: "img-6", title: "The Amazing Spider-Man 3", subtitle: "Projet en développement", tag: "À venir" },
+];
+
+const PRODUCTIONS = [
+  { image: "img-8", title: "Spider-Man : Behind the Mask", subtitle: "Long-métrage live action · En développement", tag: "Production" },
+  { image: "img-9", title: "Lupin", subtitle: "Projet de série live action · En développement", tag: "Production" },
+];
+
+const UNIVERS = [
+  { href: "/animation", title: "NeoOpix Animation", text: "Films d’animation et univers Fortnite" },
+  { href: "/production", title: "NeoOpix Production", text: "Films et séries live action" },
+  { href: "/nelopix", title: "Nélopix", text: "Films, séries et bandes-annonces" },
+  { href: "/communaute", title: "Communauté", text: "Discussions et échanges" },
+];
+
+const VIDEO_ID = "dozRu6TpiQ0";
+
+function PosterGrid({ items, href }) {
+  return (
+    <div className="poster-grid">
+      {items.map((p) => (
+        <Link key={p.title} href={href} className="poster-card">
+          <div className="poster-art">
+            <img src={`/img/${p.image}.jpg`} alt={`Affiche ${p.title}`} loading="lazy" />
+            <span className="poster-tag">{p.tag}</span>
+          </div>
+          <div className="poster-meta">
+            <strong>{p.title}</strong>
+            <span>{p.subtitle}</span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function Section({ eyebrow, title, link, children }) {
+  return (
+    <section className="px-4 md:px-8 mb-12">
+      <div className="flex items-end justify-between gap-4 mb-4">
+        <div>
+          <p className="section-label">{eyebrow}</p>
+          <h2 className="f text-2xl md:text-3xl font-bold mt-1">{title}</h2>
+        </div>
+        {link && (
+          <Link href={link.href} className="text-sm text-zinc-400 hover:text-white">
+            {link.label}
+          </Link>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <main>
+      <Intro />
+
+      <section className="studio-hero" style={{ "--hero-image": "url('/img/img-4.jpg')" }}>
+        <div className="studio-hero-content">
+          <p className="studio-kicker">Studio indépendant · Films · Animation · Création</p>
+          <h1>
+            Des histoires.
+            <br />
+            Des univers.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p>
+            Découvrez les créations de NeoOpix Studios : productions originales, animation et projets en
+            développement.
           </p>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <Link className="bt m" href="/animation">Découvrir nos créations</Link>
+            <Link className="bt" href="/production">Nos productions</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </section>
+
+      <Section eyebrow="NeoOpix Animation" title="À découvrir" link={{ href: "/animation", label: "Tout voir →" }}>
+        <PosterGrid items={ANIMATION} href="/animation" />
+      </Section>
+
+      <Section
+        eyebrow="NeoOpix Production"
+        title="Nos prochaines productions"
+        link={{ href: "/production", label: "En savoir plus →" }}
+      >
+        <PosterGrid items={PRODUCTIONS} href="/production" />
+      </Section>
+
+      <Section eyebrow="Disponible sur le site" title="Le film à voir">
+        <div className="grid md:grid-cols-[1.2fr_.8fr] gap-5 items-center">
+          <div className="video-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?rel=0&modestbranding=1`}
+              title="Spider-Man : In The Series"
+              loading="lazy"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+          <div>
+            <p className="section-label">NeoOpix Animation</p>
+            <h3 className="f text-3xl font-bold mt-2">Spider-Man : In The Series</h3>
+            <p className="text-zinc-400 mt-3">Retrouvez le projet en vidéo directement depuis le site.</p>
+            <Link className="bt m mt-5" href="/animation">Voir le projet</Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </Section>
+
+      <Section eyebrow="Les univers NeoOpix" title="Explorer le studio">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {UNIVERS.map((u) => (
+            <Link key={u.href} href={u.href} className="pn">
+              <b>{u.title}</b>
+              <p className="text-sm text-zinc-400 mt-1">{u.text}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+    </main>
   );
 }
